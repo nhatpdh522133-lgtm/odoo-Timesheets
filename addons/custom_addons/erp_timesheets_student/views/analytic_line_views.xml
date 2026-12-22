@@ -1,0 +1,15 @@
+<!-- custom_addons/erp_timesheets_student/views/analytic_line_views.xml -->
+<odoo>
+    <record id="hr_timesheet_line_tree_student" model="ir.ui.view">
+        <field name="name">account.analytic.line.list.student</field>
+        <field name="model">account.analytic.line</field>
+        <!-- XML ID của view gốc cần kế thừa -->
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+        <field name="arch" type="xml">
+            <!-- Chèn trường mới vào sau cột unit_amount -->
+            <xpath expr="//field[@name='unit_amount']" position="after">
+                <field name="student_review_state"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

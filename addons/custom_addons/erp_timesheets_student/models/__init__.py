@@ -1,0 +1,2 @@
+# custom_addons/erp_timesheets_student/models/__init__.py
+from . import analytic_line
