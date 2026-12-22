@@ -1,4 +1,4 @@
-# Odoo 19 Community — ERP Lab & Custom Module Development
+# Odoo 19 Community — ERP Lab & Custom Module Timesheets
 
 Dự án thực hành triển khai **Odoo 19.0 Community** cùng **PostgreSQL 15** bằng **Docker Compose**, vận hành quy trình ERP liên thông (**Purchase-to-Pay**, **Order-to-Cash**) và phát triển 2 custom addon quản lý bằng Git.
 
@@ -14,15 +14,19 @@ odoo-lab/
 ├── config/
 │   └── odoo.conf.example
 ├── addons/
-│   ├── lab_equipment/          # Custom app quản lý thiết bị CNTT
-│   └── lab_sale_extension/     # Mở rộng Sales Order (Internal Project Code)
+|   ├── custom_addons/
+│   │   └── erp_timesheets_student/ # Custom Timesheets & AI nội bộ
+│   ├── lab_equipment/          # Custom app quản lý thiết bị CNTT (odoo cá nhân)
+│   └── lab_sale_extension/     # Mở rộng Sales Order (odoo cá nhân)
 ├── docs/
-│   ├── SRS.md                  # Đặc tả yêu cầu & ma trận truy vết
-│   ├── SWD.md                  # Thiết kế kiến trúc, ORM & quy trình
-│   ├── DATA_DICTIONARY.md      # Từ điển dữ liệu & Master Data
-│   ├── ROLE_MATRIX.md          # Ma trận phân quyền & bảo mật ACL
-│   ├── TEST_PLAN.md            # Kế hoạch & kết quả kiểm thử (UAT + Automated)
-│   └── DEPLOYMENT.md           # Hướng dẫn triển khai, backup/restore & vận hành
+│   ├── odoo_ca_nhan
+│   │  ├── SRS.md                  # Đặc tả yêu cầu & ma trận truy vết
+│   │  ├── SWD.md                  # Thiết kế kiến trúc, ORM & quy trình
+│   │  ├── DATA_DICTIONARY.md      # Từ điển dữ liệu & Master Data
+│   │  ├── ROLE_MATRIX.md          # Ma trận phân quyền & bảo mật ACL
+│   │  ├── TEST_PLAN.md            # Kế hoạch & kết quả kiểm thử (UAT + Automated)
+│   │  └── DEPLOYMENT.md           # Hướng dẫn triển khai, backup/restore & vận hành
+│   └── odoo_timesheets
 └── README.md
 ```
 
@@ -44,7 +48,7 @@ odoo-lab/
 
 1. **Clone repository:**
    ```powershell
-   git clone https://github.com/nhatpdh522133-lgtm/odoo-lab.git
+   git clone https://github.com/nhatpdh522133-lgtm/odoo-.git
    cd odoo-lab
    ```
 2. **Tạo file cấu hình từ mẫu (không commit lên Git):**
