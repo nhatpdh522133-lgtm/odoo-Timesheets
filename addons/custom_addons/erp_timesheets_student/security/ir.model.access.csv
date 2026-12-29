@@ -1,1 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_erp_timesheet_timer_session_user,erp.timesheet.timer.session.user,model_erp_timesheet_timer_session,base.group_user,1,1,1,0
+access_erp_timesheet_timer_session_manager,erp.timesheet.timer.session.manager,model_erp_timesheet_timer_session,hr_timesheet.group_timesheet_manager,1,1,1,1
