@@ -11,6 +11,8 @@
             <xpath expr="//field[@name='unit_amount']" position="after">
                 <field name="ts_billable" optional="show"/>
                 <field name="ts_review_state" optional="show"/>
+                <field name="ts_adjusted_delta" optional="show"/>
+                <field name="ts_effective_hours" optional="show"/>
                 <field name="ts_version" optional="hide"/>
             </xpath>
         </field>
@@ -33,6 +35,8 @@
                         <field name="ts_version"/>
                         <field name="ts_period_locked" readonly="1"/>
                         <field name="ts_review_note" readonly="1"/>
+                        <field name="ts_adjusted_delta" readonly="1"/>
+                        <field name="ts_effective_hours" readonly="1"/>
                     </group>
                     <div class="mt-2">
                         <button name="action_submit" type="object" string="Gửi duyệt"
@@ -44,6 +48,21 @@
                                 invisible="ts_review_state != 'submitted'"/>
                     </div>
                 </group>
+                <notebook invisible="not ts_adjustment_ids">
+                    <page string="Lịch sử điều chỉnh (T11)">
+                        <field name="ts_adjustment_ids" readonly="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="original_hours"/>
+                                <field name="adjusted_hours"/>
+                                <field name="delta_hours"/>
+                                <field name="invoice_ref"/>
+                                <field name="requested_by_id"/>
+                                <field name="state"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
             </xpath>
         </field>
     </record>

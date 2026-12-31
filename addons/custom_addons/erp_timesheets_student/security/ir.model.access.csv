@@ -1,3 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_erp_timesheet_timer_session_employee,erp.timesheet.timer.session.employee,model_erp_timesheet_timer_session,erp_timesheets_student.group_ts_employee,1,1,1,0
 access_erp_timesheet_timer_session_manager,erp.timesheet.timer.session.manager,model_erp_timesheet_timer_session,hr_timesheet.group_timesheet_manager,1,1,1,1
+access_erp_timesheet_adjustment_employee,erp.timesheet.adjustment.employee,model_erp_timesheet_adjustment,erp_timesheets_student.group_ts_employee,1,1,1,1
+access_erp_timesheet_adjustment_pm,erp.timesheet.adjustment.pm,model_erp_timesheet_adjustment,erp_timesheets_student.group_ts_pm,1,1,1,0
+access_erp_timesheet_adjustment_aggregator,erp.timesheet.adjustment.aggregator,model_erp_timesheet_adjustment,erp_timesheets_student.group_ts_aggregator,1,0,0,0
+access_erp_timesheet_adjustment_manager,erp.timesheet.adjustment.manager,model_erp_timesheet_adjustment,hr_timesheet.group_timesheet_manager,1,1,1,1

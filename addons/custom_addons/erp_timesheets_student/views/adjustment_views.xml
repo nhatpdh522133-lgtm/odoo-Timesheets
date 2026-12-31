@@ -1,0 +1,94 @@
+<odoo>
+    <record id="erp_timesheet_adjustment_list" model="ir.ui.view">
+        <field name="name">erp.timesheet.adjustment.list</field>
+        <field name="model">erp.timesheet.adjustment</field>
+        <field name="arch" type="xml">
+            <list string="Yêu cầu điều chỉnh giờ">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="project_id"/>
+                <field name="timesheet_id"/>
+                <field name="original_hours"/>
+                <field name="adjusted_hours"/>
+                <field name="delta_hours"/>
+                <field name="invoice_ref"/>
+                <field name="requested_by_id" optional="show"/>
+                <field name="approved_by_id" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'approved'"
+                       decoration-warning="state == 'submitted'"
+                       decoration-danger="state == 'rejected'"
+                       decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="erp_timesheet_adjustment_form" model="ir.ui.view">
+        <field name="name">erp.timesheet.adjustment.form</field>
+        <field name="model">erp.timesheet.adjustment</field>
+        <field name="arch" type="xml">
+            <form string="Yêu cầu điều chỉnh giờ công">
+                <header>
+                    <button name="action_submit" type="object"
+                            string="Gửi duyệt" class="btn-primary"
+                            invisible="state not in ('draft', 'rejected')"/>
+                    <button name="action_approve" type="object"
+                            string="Phê duyệt" class="btn-success"
+                            groups="erp_timesheets_student.group_ts_pm"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_reject" type="object"
+                            string="Từ chối" class="btn-danger"
+                            groups="erp_timesheets_student.group_ts_pm"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_cancel" type="object"
+                            string="Hủy phiếu" class="btn-secondary"
+                            invisible="state not in ('draft', 'submitted')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Thông tin gốc (Giữ nguyên)">
+                            <field name="name" readonly="state not in ('draft', 'rejected')"/>
+                            <field name="timesheet_id"
+                                   context="{'form_view_ref': 'hr_timesheet.hr_timesheet_line_form'}"
+                                   readonly="state not in ('draft', 'rejected')"/>
+                            <field name="employee_id" readonly="1"/>
+                            <field name="project_id" readonly="1"/>
+                            <field name="task_id" readonly="1"/>
+                            <field name="original_hours" readonly="1"/>
+                            <field name="target_timesheet_version" readonly="1"/>
+                        </group>
+                        <group string="Đề nghị điều chỉnh &amp; Đối soát">
+                            <field name="adjusted_hours" readonly="state not in ('draft', 'rejected')"/>
+                            <field name="delta_hours" readonly="1"/>
+                            <field name="invoice_ref" readonly="state not in ('draft', 'rejected')"/>
+                            <field name="has_invoice_ref" readonly="1"/>
+                            <field name="requested_by_id" readonly="1"/>
+                            <field name="approved_by_id" readonly="1"/>
+                            <field name="acted_at" readonly="1"/>
+                            <field name="version" readonly="1"/>
+                            <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Lý do &amp; Phản hồi">
+                        <field name="reason" readonly="state not in ('draft', 'rejected')"/>
+                        <field name="decision_note" readonly="state == 'approved'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_erp_timesheet_adjustment" model="ir.actions.act_window">
+        <field name="name">Yêu cầu điều chỉnh giờ (T11)</field>
+        <field name="res_model">erp.timesheet.adjustment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_erp_timesheet_adjustment"
+              name="Điều chỉnh giờ công"
+              parent="hr_timesheet.timesheet_menu_root"
+              action="action_erp_timesheet_adjustment"
+              groups="erp_timesheets_student.group_ts_employee"
+              sequence="20"/>
+</odoo>

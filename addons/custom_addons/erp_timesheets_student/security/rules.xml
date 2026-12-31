@@ -61,4 +61,45 @@
         <field name="perm_unlink" eval="False"/>
         <field name="domain_force">[('user_id', '=', user.id)]</field>
     </record>
+
+    <!-- Adjustment Request: Cô lập đa công ty & phân quyền nhân viên / PM / tổng hợp -->
+    <record id="rule_adjustment_company" model="ir.rule">
+        <field name="name">Timesheet Adjustment: Multi-company</field>
+        <field name="model_id" ref="model_erp_timesheet_adjustment"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_adjustment_employee_own" model="ir.rule">
+        <field name="name">Timesheet Adjustment: Employee own requests</field>
+        <field name="model_id" ref="model_erp_timesheet_adjustment"/>
+        <field name="groups" eval="[(4, ref('group_ts_employee'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="domain_force">['|', ('requested_by_id', '=', user.id), ('timesheet_id.employee_id.user_id', '=', user.id)]</field>
+    </record>
+
+    <record id="rule_adjustment_pm" model="ir.rule">
+        <field name="name">Timesheet Adjustment: PM managed projects</field>
+        <field name="model_id" ref="model_erp_timesheet_adjustment"/>
+        <field name="groups" eval="[(4, ref('group_ts_pm'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="domain_force">[('project_id.user_id', '=', user.id)]</field>
+    </record>
+
+    <record id="rule_adjustment_aggregator" model="ir.rule">
+        <field name="name">Timesheet Adjustment: Aggregator read-only</field>
+        <field name="model_id" ref="model_erp_timesheet_adjustment"/>
+        <field name="groups" eval="[(4, ref('group_ts_aggregator'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
 </odoo>

@@ -15,6 +15,7 @@
         'security/rules.xml',
         'views/analytic_line_views.xml',
         'views/timer_views.xml',
+        'views/adjustment_views.xml',
     ],
     'installable': True,
     'application': False,

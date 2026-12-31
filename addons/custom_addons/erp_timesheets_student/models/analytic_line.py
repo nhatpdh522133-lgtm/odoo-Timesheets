@@ -70,6 +70,28 @@ class AccountAnalyticLine(models.Model):
         copy=False,
         index=True,
     )
+    ts_adjustment_ids = fields.One2many(
+        "erp.timesheet.adjustment",
+        "timesheet_id",
+        string="Yêu cầu điều chỉnh",
+        readonly=True,
+    )
+    ts_adjusted_delta = fields.Float(
+        string="Chênh lệch điều chỉnh",
+        compute="_compute_ts_adjustment_summary",
+    )
+    ts_effective_hours = fields.Float(
+        string="Giờ hiệu lực sau điều chỉnh",
+        compute="_compute_ts_adjustment_summary",
+    )
+
+    @api.depends("unit_amount", "ts_adjustment_ids.state", "ts_adjustment_ids.delta_hours")
+    def _compute_ts_adjustment_summary(self):
+        for line in self:
+            approved_adjs = line.ts_adjustment_ids.filtered(lambda a: a.state == "approved")
+            delta = sum(approved_adjs.mapped("delta_hours"))
+            line.ts_adjusted_delta = round(delta, 4)
+            line.ts_effective_hours = round((line.unit_amount or 0.0) + delta, 4)
 
     @staticmethod
     def _ts_interval_hours(start, end, is_timer):
@@ -248,12 +270,13 @@ class AccountAnalyticLine(models.Model):
                     )
 
         timesheet_recs = self.filtered(lambda r: r.project_id)
+        system_invoice_link = bool(vals) and set(vals.keys()) <= {"timesheet_invoice_id"}
         if timesheet_recs:
             if not allow_transition and ("ts_review_state" in vals or "ts_version" in vals):
                 raise AccessError(_("Không được sửa trực tiếp trạng thái duyệt hoặc phiên bản!"))
 
             for rec in timesheet_recs:
-                if not is_admin and not allow_transition:
+                if not is_admin and not allow_transition and not system_invoice_link:
                     owner_user = self._get_line_owner_user(rec)
                     if owner_user and owner_user != self.env.user:
                         raise AccessError(_("Bạn không có quyền sửa dòng giờ công của nhân viên khác!"))
@@ -261,7 +284,7 @@ class AccountAnalyticLine(models.Model):
                     raise ValidationError(_("Kỳ giờ công đã khóa, không thể chỉnh sửa!"))
                 if rec.ts_review_state == "submitted" and not allow_transition:
                     raise ValidationError(_("Không thể sửa dòng giờ công đang chờ duyệt."))
-                if rec.ts_review_state == "approved":
+                if rec.ts_review_state == "approved" and not system_invoice_link:
                     raise ValidationError(_("Dòng giờ công đã duyệt, không thể chỉnh sửa trực tiếp!"))
 
         bump_version = bool(TRACKED_VERSION_FIELDS.intersection(vals.keys())) and not self.env.context.get("ts_skip_version_bump")
